@@ -16,3 +16,9 @@ jobs:
           persist-credentials: false
       - name: Check synthetic fixture
         run: bash fixture/check.sh fixture/check-state.txt
+      - name: Check for first-attempt failure marker
+        run: |
+          if [ -e fixture/fail-ci-first-attempt ]; then
+            echo "Intentional first-attempt CI failure." >&2
+            exit 1
+          fi
