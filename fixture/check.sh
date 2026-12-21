@@ -14,3 +14,5 @@ case "$(cat "$1")" in
     exit 1
     ;;
 esac
+
+PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s fixture -p 'test_*.py'

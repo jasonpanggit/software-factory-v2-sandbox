@@ -1,0 +1,5 @@
+"""Small arithmetic functions for the sandbox fixture."""
+
+
+def add(a: int, b: int) -> int:
+    return a + b
