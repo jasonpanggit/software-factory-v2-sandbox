@@ -1,6 +1,6 @@
 import unittest
 
-from arithmetic import absolute_difference, add, clamp, multiply, subtract
+from arithmetic import absolute_difference, add, clamp, multiply, sign, subtract
 
 
 class AddTests(unittest.TestCase):
@@ -68,6 +68,13 @@ class ClampTests(unittest.TestCase):
             with self.subTest(value=value):
                 with self.assertRaises(ValueError):
                     clamp(value, 3, -2)
+
+
+class SignTests(unittest.TestCase):
+    def test_classifies_integers_relative_to_zero(self):
+        for value, expected in ((-7, -1), (0, 0), (7, 1)):
+            with self.subTest(value=value):
+                self.assertEqual(sign(value), expected)
 
 
 if __name__ == "__main__":
