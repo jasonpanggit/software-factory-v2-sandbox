@@ -1,6 +1,6 @@
 import unittest
 
-from arithmetic import add, multiply, subtract
+from arithmetic import add, clamp, multiply, subtract
 
 
 class AddTests(unittest.TestCase):
@@ -37,6 +37,26 @@ class SubtractTests(unittest.TestCase):
         self.assertEqual(subtract(8, 0), 8)
         self.assertEqual(subtract(0, 8), -8)
         self.assertEqual(subtract(0, 0), 0)
+
+
+class ClampTests(unittest.TestCase):
+    def test_clamps_values_outside_the_range(self):
+        self.assertEqual(clamp(-4, -2, 3), -2)
+        self.assertEqual(clamp(5, -2, 3), 3)
+
+    def test_preserves_values_in_the_inclusive_range(self):
+        self.assertEqual(clamp(0, -2, 3), 0)
+        self.assertEqual(clamp(-2, -2, 3), -2)
+        self.assertEqual(clamp(3, -2, 3), 3)
+
+    def test_returns_the_common_bound_when_bounds_are_equal(self):
+        self.assertEqual(clamp(1, 2, 2), 2)
+        self.assertEqual(clamp(2, 2, 2), 2)
+        self.assertEqual(clamp(3, 2, 2), 2)
+
+    def test_rejects_reversed_bounds(self):
+        with self.assertRaises(ValueError):
+            clamp(0, 3, -2)
 
 
 if __name__ == "__main__":
