@@ -21,3 +21,11 @@ def clamp(value: int, lower: int, upper: int) -> int:
     if lower > upper:
         raise ValueError("lower bound must not exceed upper bound")
     return min(max(value, lower), upper)
+
+
+def sign(value: int) -> int:
+    if value < 0:
+        return -1
+    if value > 0:
+        return 1
+    return 0
