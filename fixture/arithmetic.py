@@ -29,3 +29,7 @@ def sign(value: int) -> int:
     if value > 0:
         return 1
     return 0
+
+
+def is_even(value: int) -> bool:
+    return value % 2 == 0
