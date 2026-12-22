@@ -33,3 +33,7 @@ def sign(value: int) -> int:
 
 def is_even(value: int) -> bool:
     return value % 2 == 0
+
+
+def is_odd(value: int) -> bool:
+    return not is_even(value)
