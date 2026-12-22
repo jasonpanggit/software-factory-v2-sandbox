@@ -11,3 +11,9 @@ def multiply(a: int, b: int) -> int:
 
 def subtract(a: int, b: int) -> int:
     return a - b
+
+
+def clamp(value: int, lower: int, upper: int) -> int:
+    if lower > upper:
+        raise ValueError("lower bound must not exceed upper bound")
+    return max(lower, min(value, upper))
