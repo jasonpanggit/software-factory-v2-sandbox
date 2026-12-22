@@ -13,6 +13,10 @@ def subtract(a: int, b: int) -> int:
     return a - b
 
 
+def absolute_difference(a: int, b: int) -> int:
+    return abs(a - b)
+
+
 def clamp(value: int, lower: int, upper: int) -> int:
     if lower > upper:
         raise ValueError("lower bound must not exceed upper bound")
