@@ -1,6 +1,6 @@
 import unittest
 
-from arithmetic import absolute_difference, add, clamp, multiply, sign, subtract
+from arithmetic import absolute_difference, add, clamp, is_even, multiply, sign, subtract
 
 
 class AddTests(unittest.TestCase):
@@ -75,6 +75,13 @@ class SignTests(unittest.TestCase):
         for value, expected in ((-7, -1), (0, 0), (7, 1)):
             with self.subTest(value=value):
                 self.assertEqual(sign(value), expected)
+
+
+class IsEvenTests(unittest.TestCase):
+    def test_returns_boolean_parity(self):
+        for value, expected in ((0, True), (4, True), (3, False), (-4, True), (-3, False)):
+            with self.subTest(value=value):
+                self.assertIs(is_even(value), expected)
 
 
 if __name__ == "__main__":
