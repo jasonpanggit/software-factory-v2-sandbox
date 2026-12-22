@@ -1,6 +1,6 @@
 import unittest
 
-from arithmetic import add, clamp, multiply, subtract
+from arithmetic import absolute_difference, add, clamp, multiply, subtract
 
 
 class AddTests(unittest.TestCase):
@@ -37,6 +37,19 @@ class SubtractTests(unittest.TestCase):
         self.assertEqual(subtract(8, 0), 8)
         self.assertEqual(subtract(0, 8), -8)
         self.assertEqual(subtract(0, 0), 0)
+
+
+class AbsoluteDifferenceTests(unittest.TestCase):
+    def test_is_independent_of_operand_order(self):
+        self.assertEqual(absolute_difference(8, 3), 5)
+        self.assertEqual(absolute_difference(3, 8), 5)
+
+    def test_equal_operands_return_zero(self):
+        self.assertEqual(absolute_difference(4, 4), 0)
+
+    def test_handles_negative_operands(self):
+        self.assertEqual(absolute_difference(-2, -7), 5)
+        self.assertEqual(absolute_difference(-2, 3), 5)
 
 
 class ClampTests(unittest.TestCase):
