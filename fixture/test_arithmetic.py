@@ -8,6 +8,7 @@ from arithmetic import (
     is_odd,
     multiply,
     sign,
+    square,
     subtract,
 )
 
@@ -98,6 +99,13 @@ class IsOddTests(unittest.TestCase):
         for value, expected in ((0, False), (4, False), (3, True), (-4, False), (-3, True)):
             with self.subTest(value=value):
                 self.assertIs(is_odd(value), expected)
+
+
+class SquareTests(unittest.TestCase):
+    def test_squares_positive_negative_and_zero_integers(self):
+        for value, expected in ((3, 9), (-4, 16), (0, 0)):
+            with self.subTest(value=value):
+                self.assertEqual(square(value), expected)
 
 
 if __name__ == "__main__":

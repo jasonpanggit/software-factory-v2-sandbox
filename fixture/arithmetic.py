@@ -37,3 +37,7 @@ def is_even(value: int) -> bool:
 
 def is_odd(value: int) -> bool:
     return not is_even(value)
+
+
+def square(value: int) -> int:
+    return value * value
