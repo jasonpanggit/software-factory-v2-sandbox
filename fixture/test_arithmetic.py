@@ -5,6 +5,7 @@ from arithmetic import (
     add,
     clamp,
     is_even,
+    is_multiple,
     is_odd,
     multiply,
     sign,
@@ -99,6 +100,27 @@ class IsOddTests(unittest.TestCase):
         for value, expected in ((0, False), (4, False), (3, True), (-4, False), (-3, True)):
             with self.subTest(value=value):
                 self.assertIs(is_odd(value), expected)
+
+
+class IsMultipleTests(unittest.TestCase):
+    def test_returns_true_for_exact_multiple(self):
+        self.assertIs(is_multiple(12, 3), True)
+
+    def test_returns_false_for_non_multiple(self):
+        self.assertIs(is_multiple(10, 3), False)
+
+    def test_handles_negative_operands(self):
+        self.assertIs(is_multiple(-12, 3), True)
+        self.assertIs(is_multiple(12, -3), True)
+        self.assertIs(is_multiple(-12, -3), True)
+        self.assertIs(is_multiple(-10, 3), False)
+
+    def test_zero_is_multiple_of_nonzero_divisor(self):
+        self.assertIs(is_multiple(0, -3), True)
+
+    def test_rejects_zero_divisor(self):
+        with self.assertRaises(ValueError):
+            is_multiple(0, 0)
 
 
 class SquareTests(unittest.TestCase):

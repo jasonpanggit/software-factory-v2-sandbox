@@ -39,5 +39,11 @@ def is_odd(value: int) -> bool:
     return not is_even(value)
 
 
+def is_multiple(value: int, divisor: int) -> bool:
+    if divisor == 0:
+        raise ValueError("divisor must not be zero")
+    return value % divisor == 0
+
+
 def square(value: int) -> int:
     return value * value
